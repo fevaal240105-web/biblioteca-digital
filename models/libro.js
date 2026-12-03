@@ -21,7 +21,11 @@ module.exports = (conexion) => {
         },
         imagenLibro: {
             type: Sequelize.TEXT
-        }
+        },
+        enlaceLibro: {
+            type: Sequelize.STRING(500),
+            allowNull: true
+     }   
     });
     return libroSchema;
 };

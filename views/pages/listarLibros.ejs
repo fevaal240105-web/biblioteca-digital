@@ -42,6 +42,9 @@
                         <td><span class="badge text-bg-primary"><%= l.editorialLibro %></span></td>
                         <td><%= l.anioLibro %></td>
                         <td class="text-end">
+                            <% if (l.enlaceLibro) { %>
+                                <a href="<%= l.enlaceLibro %>" target="_blank" class="btn btn-sm btn-info fw-semibold rounded-pill px-3">Leer</a>
+                            <% } %>
                             <a href="/libros/modificarLibro/<%= l.idLibro %>" class="btn btn-sm btn-warning rounded-pill px-3">Editar</a>
                             <a href="/libros/eliminarLibro/<%= l.idLibro %>" class="btn btn-sm btn-danger rounded-pill px-3">Eliminar</a>
                         </td>
