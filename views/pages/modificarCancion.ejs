@@ -1,56 +1,57 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <%- include('../secciones/head'); %>
-</head>
-<body class="d-flex flex-column min-vh-100">
-    <main>
-        <div class="container">
-            <%- include('../secciones/menu'); %>
-            <h1>Canciones</h1>
+<%- include('../secciones/head') %>
+<%- include('../secciones/menu') %>
 
-            <div class="row mt-5">
-                <div class="col-2"></div>
-                <div class="col-8">
-                    <form action="/modificarCancion" method="post">
-                        <% cancion.forEach((cancion) => { %>
-                        <div class="card">
-                            <div class="card-header">
-                                <h2>Modificar Cancion</h2>
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card bg-dark border-secondary rounded-4 shadow">
+                <div class="card-header border-secondary py-3">
+                    <h4 class="mb-0 text-white">Editar Cancion</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form action="/canciones/modificarCancion" method="POST">
+                        <input type="hidden" name="idCancion" value="<%= cancion.idCancion %>">
+                        <div class="mb-3">
+                            <label class="form-label text-secondary">Titulo de la Cancion</label>
+                            <input type="text" name="tituloCancion" value="<%= cancion.tituloCancion %>" class="form-control bg-black border-secondary text-light" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-secondary">Artista</label>
+                                <input type="text" name="artistaCancion" value="<%= cancion.artistaCancion %>" class="form-control bg-black border-secondary text-light" required>
                             </div>
-                            <div class="card-body">
-                                <input type="text" class="form-control" readonly name="idCancion"
-                                    id="idCancion" value="<%= cancion.idCancion %>" />
-                                <br/>
-                                <input type="text" class="form-control" name="tituloCancion"
-                                    id="tituloCancion" value="<%= cancion.tituloCancion %>"
-                                    placeholder="Titulo de la Cancion" required />
-                                <br/>
-                                <input type="text" class="form-control" name="artistaCancion"
-                                    id="artistaCancion" value="<%= cancion.artistaCancion %>"
-                                    placeholder="Artista" required />
-                                <br/>
-                                <input type="text" class="form-control" name="albumCancion"
-                                    id="albumCancion" value="<%= cancion.albumCancion %>"
-                                    placeholder="Album" required />
-                                <br/>
-                                <input type="text" class="form-control" name="duracionCancion"
-                                    id="duracionCancion" value="<%= cancion.duracionCancion %>"
-                                    placeholder="Duracion" required />
-                            </div>
-                            <div class="card-footer">
-                                <a class="btn btn-secondary" href="/listarCanciones">Cancelar</a>
-                                <button type="submit" class="btn btn-primary">Guardar Cancion</button>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-secondary">Album</label>
+                                <input type="text" name="albumCancion" value="<%= cancion.albumCancion %>" class="form-control bg-black border-secondary text-light" required>
                             </div>
                         </div>
-                        <% }); %>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label text-secondary">Duracion</label>
+                                <input type="text" name="duracionCancion" value="<%= cancion.duracionCancion %>" class="form-control bg-black border-secondary text-light" required>
+                            </div>
+                            <div class="col-md-8 mb-3">
+                                <label class="form-label text-secondary">URL de la Caratula (Imagen)</label>
+                                <input type="url" name="imagenCancion" value="<%= cancion.imagenCancion || '' %>" class="form-control bg-black border-secondary text-light">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-secondary">Enlace de YouTube</label>
+                            <input type="url" name="youtubeCancion" value="<%= cancion.youtubeCancion || '' %>" class="form-control bg-black border-secondary text-light">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label text-secondary">Enlace de Spotify</label>
+                            <input type="url" name="spotifyCancion" value="<%= cancion.spotifyCancion || '' %>" class="form-control bg-black border-secondary text-light">
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a href="/canciones" class="btn btn-outline-secondary rounded-pill px-4">Cancelar</a>
+                            <button type="submit" class="btn btn-warning fw-semibold rounded-pill px-4">Actualizar Cancion</button>
+                        </div>
                     </form>
                 </div>
             </div>
         </div>
-    </main>
-    <footer class="footer mt-auto py-3 bg-light">
-        <%- include('../secciones/footer'); %>
-    </footer>
-</body>
-</html>
+    </div>
+</div>
+
+<%- include('../secciones/footer') %>

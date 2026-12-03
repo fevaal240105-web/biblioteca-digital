@@ -1,24 +1,27 @@
-var sequelize = require('sequelize');
+var Sequelize = require('sequelize');
 
 module.exports = (conexion) => {
-    const LibroSchema = conexion.define('libro', {
+    var libroSchema = conexion.define('libro', {
         idLibro: {
-            type: sequelize.INTEGER,
+            type: Sequelize.INTEGER,
             primaryKey: true,
             autoIncrement: true
         },
         tituloLibro: {
-            type: sequelize.STRING
+            type: Sequelize.STRING
         },
         autorLibro: {
-            type: sequelize.STRING
+            type: Sequelize.STRING
         },
         editorialLibro: {
-            type: sequelize.STRING
+            type: Sequelize.STRING
         },
         anioLibro: {
-            type: sequelize.INTEGER
+            type: Sequelize.INTEGER
+        },
+        imagenLibro: {
+            type: Sequelize.TEXT
         }
     });
-    return LibroSchema;
-}
+    return libroSchema;
+};

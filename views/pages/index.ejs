@@ -1,43 +1,50 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <%- include('../secciones/head'); %>
-</head>
-<body class="d-flex flex-column min-vh-100">
-    <main>
-        <div class="container">
-            <%- include('../secciones/menu'); %>
-            <h1>Biblioteca Digital</h1>
-            <p>Sistema de administracion de canciones y libros.</p>
+<%- include('../secciones/head') %>
+<%- include('../secciones/menu') %>
 
-            <div class="row mt-4">
-                <div class="col-6">
-                    <div class="card">
-                        <div class="card-header">
-                            <h2>Musica</h2>
-                        </div>
-                        <div class="card-body">
-                            <p>Consulta, agrega, modifica y elimina canciones del catalogo.</p>
-                            <a href="/listarCanciones" class="btn btn-primary">Ver Canciones</a>
-                        </div>
+<div class="container my-5">
+    <div class="p-5 mb-5 bg-dark rounded-4 border border-secondary shadow">
+        <span class="badge text-bg-info mb-2">Proyecto Integrador Web</span>
+        <h1 class="display-5 fw-bold text-white">Biblioteca Digital</h1>
+        <p class="col-md-8 fs-5 text-secondary">
+            Administra tu coleccion personal de musica y lectura con enlaces directos de reproduccion y portadas.
+        </p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card bg-dark border-secondary rounded-4 shadow h-100">
+                <div class="card-body p-4 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="card-title text-white mb-0">Modulo de Musica</h3>
+                        <span class="badge rounded-pill text-bg-success">Audio &amp; Streaming</span>
                     </div>
-                </div>
-                <div class="col-6">
-                    <div class="card">
-                        <div class="card-header">
-                            <h2>Libros</h2>
-                        </div>
-                        <div class="card-body">
-                            <p>Consulta, agrega, modifica y elimina libros del catalogo.</p>
-                            <a href="/listarLibros" class="btn btn-primary">Ver Libros</a>
-                        </div>
-                    </div>
+                    <p class="card-text text-secondary flex-grow-1">
+                        Consulta, registra, edita y elimina canciones con su caratula de album y enlaces a YouTube y Spotify.
+                    </p>
+                    <a href="/canciones" class="btn btn-info fw-semibold rounded-pill px-4 align-self-start">
+                        Explorar Canciones
+                    </a>
                 </div>
             </div>
         </div>
-    </main>
-    <footer class="footer mt-auto py-3 bg-light">
-        <%- include('../secciones/footer'); %>
-    </footer>
-</body>
-</html>
+
+        <div class="col-md-6">
+            <div class="card bg-dark border-secondary rounded-4 shadow h-100">
+                <div class="card-body p-4 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="card-title text-white mb-0">Modulo de Libros</h3>
+                        <span class="badge rounded-pill text-bg-primary">Catalogo Editorial</span>
+                    </div>
+                    <p class="card-text text-secondary flex-grow-1">
+                        Organiza tus libros favoritos con portada, autor, editorial y anio de publicacion.
+                    </p>
+                    <a href="/libros" class="btn btn-outline-info fw-semibold rounded-pill px-4 align-self-start">
+                        Explorar Libros
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../secciones/footer') %>

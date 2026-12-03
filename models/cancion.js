@@ -1,24 +1,33 @@
-var sequelize = require('sequelize');
+var Sequelize = require('sequelize');
 
 module.exports = (conexion) => {
-    const CancionSchema = conexion.define('cancion', {
+    var cancionSchema = conexion.define('cancion', {
         idCancion: {
-            type: sequelize.INTEGER,
+            type: Sequelize.INTEGER,
             primaryKey: true,
             autoIncrement: true
         },
         tituloCancion: {
-            type: sequelize.STRING
+            type: Sequelize.STRING
         },
         artistaCancion: {
-            type: sequelize.STRING
+            type: Sequelize.STRING
         },
         albumCancion: {
-            type: sequelize.STRING
+            type: Sequelize.STRING
         },
         duracionCancion: {
-            type: sequelize.STRING
+            type: Sequelize.STRING
+        },
+        imagenCancion: {
+            type: Sequelize.TEXT
+        },
+        youtubeCancion: {
+            type: Sequelize.TEXT
+        },
+        spotifyCancion: {
+            type: Sequelize.TEXT
         }
     });
-    return CancionSchema;
-}
+    return cancionSchema;
+};

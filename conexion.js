@@ -18,7 +18,7 @@ const conexion = new sequelize('biblioteca', '2eq2hY7KrXES7uj.root', 'yYHR0EiXp4
 const cancion = cancionModelo(conexion);
 const libro = libroModelo(conexion);
 
-conexion.sync({ force: false })
+conexion.sync({ alter: true })
 .then(() => {
     console.log('Conexion con la BD establecida correctamente');
 })

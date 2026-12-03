@@ -1,86 +1,75 @@
-var router = require('express').Router();
+var express = require('express');
+var router = express.Router();
 var { libro } = require('../conexion');
 
-//ruta para la pagina de insertar libro
-router.get('/insertarLibro', (req, res) => {
+router.get('/', function(req, res) {
+    libro.findAll()
+    .then((libros) => {
+        res.render('pages/listarLibros', { libros: libros });
+    })
+    .catch((e) => {
+        console.log('Error al listar libros: ' + e);
+    });
+});
+
+router.get('/insertarLibro', function(req, res) {
     res.render('pages/insertarLibro');
 });
 
-//ruta para insertar un registro
-router.post('/guardarLibro', (req, res) => {
-    libro.create(req.body)
-        .then(() => {
-            console.log('Se inserto correctamente');
-            res.redirect('/listarLibros');
-        })
-        .catch((e) => {
-            console.log('Error al insertar: ' + e);
-        });
-});
-
-//ruta para obtener todos los libros
-router.get('/listarLibros', (req, res) => {
-    libro.findAll()
-        .then((data) => {
-            res.render('pages/listarLibros', { libros: data });
-        })
-        .catch((e) => {
-            console.log('Error en la consulta: ' + e);
-        });
-});
-
-//ruta para obtener un libro por su id
-router.get('/buscarLibro/:idLibro', (req, res) => {
-    libro.findAll({
-        where: {
-            idLibro: req.params.idLibro
-        }
-    })
-        .then((data) => {
-            res.render('pages/modificarLibro', { libro: data });
-        })
-        .catch((e) => {
-            console.log('Error en la consulta: ' + e);
-        });
-});
-
-//ruta para modificar un libro existente
-router.post('/modificarLibro', (req, res) => {
-    var idLibro = req.body.idLibro;
-    const libroModificado = {
+router.post('/insertarLibro', function(req, res) {
+    libro.create({
         tituloLibro: req.body.tituloLibro,
         autorLibro: req.body.autorLibro,
         editorialLibro: req.body.editorialLibro,
-        anioLibro: req.body.anioLibro
-    };
-    libro.update(libroModificado, {
-        where: {
-            idLibro: idLibro
-        }
+        anioLibro: req.body.anioLibro,
+        imagenLibro: req.body.imagenLibro
     })
-        .then(() => {
-            console.log('Se modifico correctamente');
-            res.redirect('/listarLibros');
-        })
-        .catch((e) => {
-            console.log('Error al modificar: ' + e);
-        });
+    .then(() => {
+        res.redirect('/libros');
+    })
+    .catch((e) => {
+        console.log('Error al insertar libro: ' + e);
+    });
 });
 
-//ruta para eliminar un libro
-router.get('/eliminarLibro/:idLibro', (req, res) => {
-    libro.destroy({
-        where: {
-            idLibro: req.params.idLibro
-        }
+router.get('/modificarLibro/:idLibro', function(req, res) {
+    libro.findByPk(req.params.idLibro)
+    .then((l) => {
+        res.render('pages/modificarLibro', { libro: l });
     })
-        .then(() => {
-            console.log('Se elimino correctamente');
-            res.redirect('/listarLibros');
-        })
-        .catch((e) => {
-            console.log('Error al eliminar: ' + e);
-        });
+    .catch((e) => {
+        console.log('Error al buscar libro: ' + e);
+    });
+});
+
+router.post('/modificarLibro', function(req, res) {
+    libro.update({
+        tituloLibro: req.body.tituloLibro,
+        autorLibro: req.body.autorLibro,
+        editorialLibro: req.body.editorialLibro,
+        anioLibro: req.body.anioLibro,
+        imagenLibro: req.body.imagenLibro
+    }, {
+        where: { idLibro: req.body.idLibro }
+    })
+    .then(() => {
+        res.redirect('/libros');
+    })
+    .catch((e) => {
+        console.log('Error al modificar libro: ' + e);
+    });
+});
+
+router.get('/eliminarLibro/:idLibro', function(req, res) {
+    libro.destroy({
+        where: { idLibro: req.params.idLibro }
+    })
+    .then(() => {
+        res.redirect('/libros');
+    })
+    .catch((e) => {
+        console.log('Error al eliminar libro: ' + e);
+    });
 });
 
 module.exports = router;

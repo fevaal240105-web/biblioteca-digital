@@ -1,64 +1,67 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <%- include('../secciones/head'); %>
-</head>
-<body class="d-flex flex-column min-vh-100">
-    <main>
-        <div class="container">
-            <%- include('../secciones/menu'); %>
-            <h1>Canciones</h1>
+<%- include('../secciones/head') %>
+<%- include('../secciones/menu') %>
 
-            <div class="row mt-5">
-                <div class="col-2"></div>
-                <div class="col-8">
-                    <a class="btn btn-primary" href="/insertarCancion">Nueva Cancion</a>
-                    <br/><br/>
-                    <div class="card">
-                        <div class="card-header">
-                            <h2>Listado de Canciones</h2>
-                        </div>
-                        <div class="card-body">
-                            <table class="table">
-                                <thead>
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>Titulo</th>
-                                        <th>Artista</th>
-                                        <th>Album</th>
-                                        <th>Duracion</th>
-                                        <th>Editar</th>
-                                        <th>Eliminar</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <% canciones.forEach(cancion => { %>
-                                    <tr class="align-middle">
-                                        <td><%= cancion.idCancion %></td>
-                                        <td><%= cancion.tituloCancion %></td>
-                                        <td><%= cancion.artistaCancion %></td>
-                                        <td><%= cancion.albumCancion %></td>
-                                        <td><%= cancion.duracionCancion %></td>
-                                        <td>
-                                            <a class="btn btn-warning"
-                                                href="/buscarCancion/<%= cancion.idCancion %>">Editar</a>
-                                        </td>
-                                        <td>
-                                            <a class="btn btn-danger"
-                                                href="/eliminarCancion/<%= cancion.idCancion %>">Eliminar</a>
-                                        </td>
-                                    </tr>
-                                    <% }); %>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-white mb-0">Canciones</h2>
+            <small class="text-secondary">Listado general con caratula y plataformas</small>
         </div>
-    </main>
-    <footer class="footer mt-auto py-3 bg-light">
-        <%- include('../secciones/footer'); %>
-    </footer>
-</body>
-</html>
+        <a href="/canciones/insertarCancion" class="btn btn-info fw-semibold rounded-pill px-4">
+            + Nueva Cancion
+        </a>
+    </div>
+
+    <div class="card bg-dark border-secondary rounded-4 shadow overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead class="table-active">
+                    <tr>
+                        <th>ID</th>
+                        <th>Caratula</th>
+                        <th>Titulo</th>
+                        <th>Artista</th>
+                        <th>Album</th>
+                        <th>Duracion</th>
+                        <th>Escuchar</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% canciones.forEach(function(c) { %>
+                    <tr>
+                        <td class="text-secondary"><%= c.idCancion %></td>
+                        <td>
+                            <% if (c.imagenCancion) { %>
+                                <img src="<%= c.imagenCancion %>" alt="Caratula" class="rounded-3 border border-secondary" style="width: 56px; height: 56px; object-fit: cover;">
+                            <% } else { %>
+                                <span class="badge text-bg-secondary">Sin imagen</span>
+                            <% } %>
+                        </td>
+                        <td class="fw-semibold text-white"><%= c.tituloCancion %></td>
+                        <td><%= c.artistaCancion %></td>
+                        <td><span class="badge text-bg-secondary"><%= c.albumCancion %></span></td>
+                        <td><%= c.duracionCancion %></td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <% if (c.youtubeCancion) { %>
+                                    <a href="<%= c.youtubeCancion %>" target="_blank" class="btn btn-sm btn-outline-danger rounded-pill">YouTube</a>
+                                <% } %>
+                                <% if (c.spotifyCancion) { %>
+                                    <a href="<%= c.spotifyCancion %>" target="_blank" class="btn btn-sm btn-outline-success rounded-pill">Spotify</a>
+                                <% } %>
+                            </div>
+                        </td>
+                        <td class="text-end">
+                            <a href="/canciones/modificarCancion/<%= c.idCancion %>" class="btn btn-sm btn-warning rounded-pill px-3">Editar</a>
+                            <a href="/canciones/eliminarCancion/<%= c.idCancion %>" class="btn btn-sm btn-danger rounded-pill px-3">Eliminar</a>
+                        </td>
+                    </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<%- include('../secciones/footer') %>
