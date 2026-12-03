@@ -1,64 +1,56 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <%- include('../secciones/head'); %>
-</head>
-<body class="d-flex flex-column min-vh-100">
-    <main>
-        <div class="container">
-            <%- include('../secciones/menu'); %>
-            <h1>Libros</h1>
+<%- include('../secciones/head') %>
+<%- include('../secciones/menu') %>
 
-            <div class="row mt-5">
-                <div class="col-2"></div>
-                <div class="col-8">
-                    <a class="btn btn-primary" href="/insertarLibro">Nuevo Libro</a>
-                    <br/><br/>
-                    <div class="card">
-                        <div class="card-header">
-                            <h2>Listado de Libros</h2>
-                        </div>
-                        <div class="card-body">
-                            <table class="table">
-                                <thead>
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>Titulo</th>
-                                        <th>Autor</th>
-                                        <th>Editorial</th>
-                                        <th>Anio</th>
-                                        <th>Editar</th>
-                                        <th>Eliminar</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <% libros.forEach(libro => { %>
-                                    <tr class="align-middle">
-                                        <td><%= libro.idLibro %></td>
-                                        <td><%= libro.tituloLibro %></td>
-                                        <td><%= libro.autorLibro %></td>
-                                        <td><%= libro.editorialLibro %></td>
-                                        <td><%= libro.anioLibro %></td>
-                                        <td>
-                                            <a class="btn btn-warning"
-                                                href="/buscarLibro/<%= libro.idLibro %>">Editar</a>
-                                        </td>
-                                        <td>
-                                            <a class="btn btn-danger"
-                                                href="/eliminarLibro/<%= libro.idLibro %>">Eliminar</a>
-                                        </td>
-                                    </tr>
-                                    <% }); %>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-white mb-0">Libros</h2>
+            <small class="text-secondary">Catalogo editorial con portada</small>
         </div>
-    </main>
-    <footer class="footer mt-auto py-3 bg-light">
-        <%- include('../secciones/footer'); %>
-    </footer>
-</body>
-</html>
+        <a href="/libros/insertarLibro" class="btn btn-info fw-semibold rounded-pill px-4">
+            + Nuevo Libro
+        </a>
+    </div>
+
+    <div class="card bg-dark border-secondary rounded-4 shadow overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead class="table-active">
+                    <tr>
+                        <th>ID</th>
+                        <th>Portada</th>
+                        <th>Titulo</th>
+                        <th>Autor</th>
+                        <th>Editorial</th>
+                        <th>Anio</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% libros.forEach(function(l) { %>
+                    <tr>
+                        <td class="text-secondary"><%= l.idLibro %></td>
+                        <td>
+                            <% if (l.imagenLibro) { %>
+                                <img src="<%= l.imagenLibro %>" alt="Portada" class="rounded-2 border border-secondary" style="width: 48px; height: 70px; object-fit: cover;">
+                            <% } else { %>
+                                <span class="badge text-bg-secondary">Sin portada</span>
+                            <% } %>
+                        </td>
+                        <td class="fw-semibold text-white"><%= l.tituloLibro %></td>
+                        <td><%= l.autorLibro %></td>
+                        <td><span class="badge text-bg-primary"><%= l.editorialLibro %></span></td>
+                        <td><%= l.anioLibro %></td>
+                        <td class="text-end">
+                            <a href="/libros/modificarLibro/<%= l.idLibro %>" class="btn btn-sm btn-warning rounded-pill px-3">Editar</a>
+                            <a href="/libros/eliminarLibro/<%= l.idLibro %>" class="btn btn-sm btn-danger rounded-pill px-3">Eliminar</a>
+                        </td>
+                    </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<%- include('../secciones/footer') %>
