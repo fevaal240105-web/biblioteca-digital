@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../secciones/menu'); %>
+            <h1>Biblioteca Digital</h1>
+            <p>Sistema de administracion de canciones y libros.</p>
+
+            <div class="row mt-4">
+                <div class="col-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Musica</h2>
+                        </div>
+                        <div class="card-body">
+                            <p>Consulta, agrega, modifica y elimina canciones del catalogo.</p>
+                            <a href="/listarCanciones" class="btn btn-primary">Ver Canciones</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Libros</h2>
+                        </div>
+                        <div class="card-body">
+                            <p>Consulta, agrega, modifica y elimina libros del catalogo.</p>
+                            <a href="/listarLibros" class="btn btn-primary">Ver Libros</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../secciones/footer'); %>
+    </footer>
+</body>
+</html>

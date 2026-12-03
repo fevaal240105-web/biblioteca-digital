@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../secciones/menu'); %>
+            <h1>Libros</h1>
+
+            <div class="row mt-5">
+                <div class="col-2"></div>
+                <div class="col-8">
+                    <a class="btn btn-primary" href="/insertarLibro">Nuevo Libro</a>
+                    <br/><br/>
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Listado de Libros</h2>
+                        </div>
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Titulo</th>
+                                        <th>Autor</th>
+                                        <th>Editorial</th>
+                                        <th>Anio</th>
+                                        <th>Editar</th>
+                                        <th>Eliminar</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% libros.forEach(libro => { %>
+                                    <tr class="align-middle">
+                                        <td><%= libro.idLibro %></td>
+                                        <td><%= libro.tituloLibro %></td>
+                                        <td><%= libro.autorLibro %></td>
+                                        <td><%= libro.editorialLibro %></td>
+                                        <td><%= libro.anioLibro %></td>
+                                        <td>
+                                            <a class="btn btn-warning"
+                                                href="/buscarLibro/<%= libro.idLibro %>">Editar</a>
+                                        </td>
+                                        <td>
+                                            <a class="btn btn-danger"
+                                                href="/eliminarLibro/<%= libro.idLibro %>">Eliminar</a>
+                                        </td>
+                                    </tr>
+                                    <% }); %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../secciones/footer'); %>
+    </footer>
+</body>
+</html>

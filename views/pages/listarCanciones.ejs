@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../secciones/menu'); %>
+            <h1>Canciones</h1>
+
+            <div class="row mt-5">
+                <div class="col-2"></div>
+                <div class="col-8">
+                    <a class="btn btn-primary" href="/insertarCancion">Nueva Cancion</a>
+                    <br/><br/>
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Listado de Canciones</h2>
+                        </div>
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Titulo</th>
+                                        <th>Artista</th>
+                                        <th>Album</th>
+                                        <th>Duracion</th>
+                                        <th>Editar</th>
+                                        <th>Eliminar</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% canciones.forEach(cancion => { %>
+                                    <tr class="align-middle">
+                                        <td><%= cancion.idCancion %></td>
+                                        <td><%= cancion.tituloCancion %></td>
+                                        <td><%= cancion.artistaCancion %></td>
+                                        <td><%= cancion.albumCancion %></td>
+                                        <td><%= cancion.duracionCancion %></td>
+                                        <td>
+                                            <a class="btn btn-warning"
+                                                href="/buscarCancion/<%= cancion.idCancion %>">Editar</a>
+                                        </td>
+                                        <td>
+                                            <a class="btn btn-danger"
+                                                href="/eliminarCancion/<%= cancion.idCancion %>">Eliminar</a>
+                                        </td>
+                                    </tr>
+                                    <% }); %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../secciones/footer'); %>
+    </footer>
+</body>
+</html>

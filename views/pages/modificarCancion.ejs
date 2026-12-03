@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../secciones/menu'); %>
+            <h1>Canciones</h1>
+
+            <div class="row mt-5">
+                <div class="col-2"></div>
+                <div class="col-8">
+                    <form action="/modificarCancion" method="post">
+                        <% cancion.forEach((cancion) => { %>
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Modificar Cancion</h2>
+                            </div>
+                            <div class="card-body">
+                                <input type="text" class="form-control" readonly name="idCancion"
+                                    id="idCancion" value="<%= cancion.idCancion %>" />
+                                <br/>
+                                <input type="text" class="form-control" name="tituloCancion"
+                                    id="tituloCancion" value="<%= cancion.tituloCancion %>"
+                                    placeholder="Titulo de la Cancion" required />
+                                <br/>
+                                <input type="text" class="form-control" name="artistaCancion"
+                                    id="artistaCancion" value="<%= cancion.artistaCancion %>"
+                                    placeholder="Artista" required />
+                                <br/>
+                                <input type="text" class="form-control" name="albumCancion"
+                                    id="albumCancion" value="<%= cancion.albumCancion %>"
+                                    placeholder="Album" required />
+                                <br/>
+                                <input type="text" class="form-control" name="duracionCancion"
+                                    id="duracionCancion" value="<%= cancion.duracionCancion %>"
+                                    placeholder="Duracion" required />
+                            </div>
+                            <div class="card-footer">
+                                <a class="btn btn-secondary" href="/listarCanciones">Cancelar</a>
+                                <button type="submit" class="btn btn-primary">Guardar Cancion</button>
+                            </div>
+                        </div>
+                        <% }); %>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../secciones/footer'); %>
+    </footer>
+</body>
+</html>

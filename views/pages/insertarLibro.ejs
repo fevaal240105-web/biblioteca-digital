@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../secciones/menu'); %>
+            <h1>Libros</h1>
+
+            <div class="row mt-5">
+                <div class="col-2"></div>
+                <div class="col-8">
+                    <form action="/guardarLibro" method="post">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Insertar Libro</h2>
+                            </div>
+                            <div class="card-body">
+                                <input type="text" class="form-control" name="tituloLibro"
+                                    id="tituloLibro" placeholder="Titulo del Libro" required />
+                                <br/>
+                                <input type="text" class="form-control" name="autorLibro"
+                                    id="autorLibro" placeholder="Autor" required />
+                                <br/>
+                                <input type="text" class="form-control" name="editorialLibro"
+                                    id="editorialLibro" placeholder="Editorial" required />
+                                <br/>
+                                <input type="number" class="form-control" name="anioLibro"
+                                    id="anioLibro" placeholder="Anio de Publicacion" required />
+                            </div>
+                            <div class="card-footer">
+                                <a class="btn btn-secondary" href="/listarLibros">Cancelar</a>
+                                <button type="submit" class="btn btn-primary">Guardar Libro</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../secciones/footer'); %>
+    </footer>
+</body>
+</html>
