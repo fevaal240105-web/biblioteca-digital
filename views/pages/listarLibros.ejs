@@ -29,19 +29,19 @@
             <table class="table table-dark table-hover align-middle mb-0" id="tablaLibros">
                 <thead class="table-active">
                     <tr>
-                        <th>ID</th>
+                        <th class="ps-4">ID</th>
                         <th>Portada</th>
                         <th>Titulo</th>
                         <th>Autor</th>
                         <th>Editorial</th>
                         <th>Anio</th>
-                        <th class="text-end">Acciones</th>
+                        <th class="text-end pe-4">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
                     <% libros.forEach(function(l) { %>
                     <tr>
-                        <td class="text-secondary"><%= l.idLibro %></td>
+                        <td class="text-secondary ps-4"><%= l.idLibro %></td>
                         <td>
                             <% if (l.imagenLibro) { %>
                                 <img src="<%= l.imagenLibro %>" alt="Portada" class="rounded-3 border border-secondary shadow-sm" style="width: 76px; height: 110px; object-fit: cover;">
@@ -53,12 +53,14 @@
                         <td><%= l.autorLibro %></td>
                         <td><span class="badge text-bg-primary"><%= l.editorialLibro %></span></td>
                         <td><%= l.anioLibro %></td>
-                        <td class="text-end">
-                            <% if (l.enlaceLibro) { %>
-                                <a href="<%= l.enlaceLibro %>" target="_blank" class="btn btn-sm btn-info fw-semibold rounded-pill px-3">Leer</a>
-                            <% } %>
-                            <a href="/libros/modificarLibro/<%= l.idLibro %>" class="btn btn-sm btn-warning rounded-pill px-3">Editar</a>
-                            <a href="/libros/eliminarLibro/<%= l.idLibro %>" onclick="return confirm('¿Seguro que deseas eliminar este libro?');" class="btn btn-sm btn-danger rounded-pill px-3">Eliminar</a>
+                        <td class="text-end pe-4">
+                            <div class="d-flex justify-content-end gap-2">
+                                <% if (l.enlaceLibro) { %>
+                                    <a href="<%= l.enlaceLibro %>" target="_blank" class="btn btn-sm btn-info fw-semibold rounded-pill px-3">Leer</a>
+                                <% } %>
+                                <a href="/libros/modificarLibro/<%= l.idLibro %>" class="btn btn-sm btn-warning fw-semibold rounded-pill px-3">Editar</a>
+                                <a href="/libros/eliminarLibro/<%= l.idLibro %>" onclick="return confirm('¿Seguro que deseas eliminar este libro?');" class="btn btn-sm btn-danger fw-semibold rounded-pill px-3">Eliminar</a>
+                            </div>
                         </td>
                     </tr>
                     <% }); %>
