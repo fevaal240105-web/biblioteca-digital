@@ -2,8 +2,8 @@
 <%- include('../secciones/menu') %>
 
 <div class="container my-5">
-    <!-- Banner Principal con Collage -->
-    <div class="p-4 p-md-5 mb-5 bg-dark rounded-4 border border-secondary shadow">
+    <!-- Banner Principal con Collage Sobresaliente y Girado -->
+    <div class="p-4 p-md-5 mb-5 bg-dark rounded-4 border border-secondary shadow position-relative">
         <div class="row align-items-center g-4">
             <div class="col-lg-7">
                 <span class="badge text-bg-info mb-2">Evaluacion 4 Unidad Apps Web</span>
@@ -12,16 +12,19 @@
                     Administra tu coleccion personal de musica y lectura con enlaces directos de reproduccion y portadas.
                 </p>
             </div>
-            <div class="col-lg-5 text-center text-lg-end">
-                <img src="/img/collage.jpg" alt="Collage de discos y libros" class="img-fluid rounded-3 border border-secondary shadow" style="max-height: 180px; width: 100%; object-fit: cover;">
+            <div class="col-lg-5 text-center">
+                <img src="/img/collage.jpg" alt="Collage de discos y libros" class="img-fluid rounded-4 border border-2 border-secondary shadow-lg" style="max-height: 230px; transform: rotate(5deg) scale(1.08); position: relative; z-index: 2;">
             </div>
         </div>
     </div>
 
-    <!-- Módulos -->
-    <div class="row g-4">
+    <!-- Módulos con Portadas Apiladas -->
+    <div class="row g-4 pt-2">
         <div class="col-md-6">
-            <div class="card bg-dark border-secondary rounded-4 shadow h-100">
+            <div class="card bg-dark border-secondary rounded-4 shadow h-100 overflow-hidden">
+                <div class="border-bottom border-secondary text-center py-2 px-3" style="background-color: #212529;">
+                    <img src="/img/musica.jpg" alt="Modulo de Musica" class="img-fluid" style="height: 195px; width: 100%; object-fit: contain;">
+                </div>
                 <div class="card-body p-4 d-flex flex-column">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h3 class="card-title text-white mb-0">Modulo de Musica</h3>
@@ -38,7 +41,10 @@
         </div>
 
         <div class="col-md-6">
-            <div class="card bg-dark border-secondary rounded-4 shadow h-100">
+            <div class="card bg-dark border-secondary rounded-4 shadow h-100 overflow-hidden">
+                <div class="border-bottom border-secondary text-center py-2 px-3" style="background-color: #212529;">
+                    <img src="/img/libros.jpg" alt="Modulo de Libros" class="img-fluid" style="height: 195px; width: 100%; object-fit: contain;">
+                </div>
                 <div class="card-body p-4 d-flex flex-column">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h3 class="card-title text-white mb-0">Modulo de Libros</h3>
