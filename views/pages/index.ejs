@@ -3,27 +3,63 @@
 
 <div class="container my-5">
     <!-- Banner Principal con Collage Sobresaliente y Girado -->
-    <div class="p-4 p-md-5 mb-5 bg-dark rounded-4 border border-secondary shadow position-relative">
+    <div class="p-4 p-md-5 mb-4 bg-dark rounded-4 border border-secondary shadow position-relative">
         <div class="row align-items-center g-4">
             <div class="col-lg-7">
                 <span class="badge text-bg-info mb-2">Evaluacion 4 Unidad Apps Web</span>
                 <h1 class="display-5 fw-bold text-white">Biblioteca Digital</h1>
-                <p class="fs-5 text-secondary mb-0">
+                <p class="fs-5 text-secondary mb-4">
                     Administra tu coleccion personal de musica y lectura con enlaces directos de reproduccion y portadas.
                 </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="/canciones/insertarCancion" class="btn btn-info fw-semibold rounded-pill px-4">
+                        + Agregar Cancion
+                    </a>
+                    <a href="/libros/insertarLibro" class="btn btn-outline-light fw-semibold rounded-pill px-4">
+                        + Agregar Libro
+                    </a>
+                </div>
             </div>
             <div class="col-lg-5 text-center">
-                <img src="/img/collage.jpg" alt="Collage de discos y libros" class="img-fluid rounded-4 border border-2 border-secondary shadow-lg" style="max-height: 230px; transform: rotate(5deg) scale(1.08); position: relative; z-index: 2;">
+                <img src="/img/collage.jpg" alt="Collage de discos y libros" class="img-fluid rounded-4 border border-2 border-secondary shadow-lg" style="max-height: 240px; transform: rotate(5deg) scale(1.08); position: relative; z-index: 2;">
             </div>
         </div>
     </div>
 
-    <!-- Módulos con Portadas Apiladas -->
-    <div class="row g-4 pt-2">
+    <!-- Tira de Características Rápidas -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="p-3 bg-dark rounded-4 border border-secondary text-center h-100">
+                <div class="text-info fw-bold fs-5">2 Modulos</div>
+                <small class="text-secondary">Musica y Literatura</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="p-3 bg-dark rounded-4 border border-secondary text-center h-100">
+                <div class="text-success fw-bold fs-5">Streaming</div>
+                <small class="text-secondary">YouTube &amp; Spotify</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="p-3 bg-dark rounded-4 border border-secondary text-center h-100">
+                <div class="text-primary fw-bold fs-5">CRUD Activo</div>
+                <small class="text-secondary">Alta, Baja y Edicion</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="p-3 bg-dark rounded-4 border border-secondary text-center h-100">
+                <div class="text-warning fw-bold fs-5">Cloud DB</div>
+                <small class="text-secondary">MongoDB &amp; Render</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Módulos Principales con Portadas Apiladas -->
+    <div class="row g-4 mb-4">
         <div class="col-md-6">
             <div class="card bg-dark border-secondary rounded-4 shadow h-100 overflow-hidden">
-                <div class="border-bottom border-secondary text-center py-2 px-3" style="background-color: #212529;">
-                    <img src="/img/musica.jpg" alt="Modulo de Musica" class="img-fluid" style="height: 195px; width: 100%; object-fit: contain;">
+                <div class="border-bottom border-secondary text-center py-2 px-2" style="background-color: #212529;">
+                    <img src="/img/musica.jpg" alt="Modulo de Musica" class="img-fluid" style="height: 230px; width: 100%; object-fit: contain;">
                 </div>
                 <div class="card-body p-4 d-flex flex-column">
                     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -31,19 +67,24 @@
                         <span class="badge rounded-pill text-bg-success">Audio &amp; Streaming</span>
                     </div>
                     <p class="card-text text-secondary flex-grow-1">
-                        Consulta, registra, edita y elimina canciones con su caratula de album y enlaces a YouTube y Spotify.
+                        Consulta, registra, edita y elimina canciones con su caratula de album y enlaces directos a YouTube y Spotify.
                     </p>
-                    <a href="/canciones" class="btn btn-info fw-semibold rounded-pill px-4 align-self-start">
-                        Explorar Canciones
-                    </a>
+                    <div class="d-flex gap-2">
+                        <a href="/canciones" class="btn btn-info fw-semibold rounded-pill px-4">
+                            Explorar Canciones
+                        </a>
+                        <a href="/canciones/insertarCancion" class="btn btn-outline-secondary text-white rounded-pill px-3">
+                            + Nueva
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
 
         <div class="col-md-6">
             <div class="card bg-dark border-secondary rounded-4 shadow h-100 overflow-hidden">
-                <div class="border-bottom border-secondary text-center py-2 px-3" style="background-color: #212529;">
-                    <img src="/img/libros.jpg" alt="Modulo de Libros" class="img-fluid" style="height: 195px; width: 100%; object-fit: contain;">
+                <div class="border-bottom border-secondary text-center py-2 px-2" style="background-color: #212529;">
+                    <img src="/img/libros.jpg" alt="Modulo de Libros" class="img-fluid" style="height: 230px; width: 100%; object-fit: contain;">
                 </div>
                 <div class="card-body p-4 d-flex flex-column">
                     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -51,13 +92,31 @@
                         <span class="badge rounded-pill text-bg-primary">Catalogo Editorial</span>
                     </div>
                     <p class="card-text text-secondary flex-grow-1">
-                        Organiza tus libros favoritos con portada, autor, editorial y anio de publicacion.
+                        Organiza tus libros favoritos con portada, autor, editorial, anio de publicacion y enlace de lectura.
                     </p>
-                    <a href="/libros" class="btn btn-outline-info fw-semibold rounded-pill px-4 align-self-start">
-                        Explorar Libros
-                    </a>
+                    <div class="d-flex gap-2">
+                        <a href="/libros" class="btn btn-outline-info fw-semibold rounded-pill px-4">
+                            Explorar Libros
+                        </a>
+                        <a href="/libros/insertarLibro" class="btn btn-outline-secondary text-white rounded-pill px-3">
+                            + Nuevo
+                        </a>
+                    </div>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Franja de Stack Tecnológico -->
+    <div class="p-3 bg-dark rounded-4 border border-secondary d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span class="text-secondary small fw-semibold ms-2">Tecnologias implementadas en Lado B:</span>
+        <div class="d-flex flex-wrap gap-2 me-2">
+            <span class="badge rounded-pill border border-secondary text-light">Node.js</span>
+            <span class="badge rounded-pill border border-secondary text-light">Express</span>
+            <span class="badge rounded-pill border border-secondary text-light">EJS</span>
+            <span class="badge rounded-pill border border-secondary text-light">MongoDB Atlas</span>
+            <span class="badge rounded-pill border border-secondary text-light">Bootstrap 5</span>
+            <span class="badge rounded-pill border border-info text-info">Render Cloud</span>
         </div>
     </div>
 </div>
