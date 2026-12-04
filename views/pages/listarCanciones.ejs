@@ -16,7 +16,7 @@
         </a>
     </div>
 
-    <!-- Barra de Búsqueda Rápida -->
+    <!-- Barra de Búsqueda Rapida -->
     <div class="card bg-dark border-secondary rounded-4 shadow-sm mb-3">
         <div class="card-body py-2 px-3">
             <input type="text" id="buscadorCanciones" class="form-control bg-dark text-white border-0 shadow-none" placeholder="Buscar por titulo, artista o album...">
@@ -29,20 +29,20 @@
             <table class="table table-dark table-hover align-middle mb-0" id="tablaCanciones">
                 <thead class="table-active">
                     <tr>
-                        <th>ID</th>
+                        <th class="ps-4">ID</th>
                         <th>Caratula</th>
                         <th>Titulo</th>
                         <th>Artista</th>
                         <th>Album</th>
                         <th>Duracion</th>
                         <th>Escuchar</th>
-                        <th class="text-end">Acciones</th>
+                        <th class="text-end pe-4">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
                     <% canciones.forEach(function(c) { %>
                     <tr>
-                        <td class="text-secondary"><%= c.idCancion %></td>
+                        <td class="text-secondary ps-4"><%= c.idCancion %></td>
                         <td>
                             <% if (c.imagenCancion) { %>
                                 <img src="<%= c.imagenCancion %>" alt="Caratula" class="rounded-3 border border-secondary shadow-sm" style="width: 80px; height: 80px; object-fit: cover;">
@@ -57,16 +57,18 @@
                         <td>
                             <div class="d-flex gap-2">
                                 <% if (c.youtubeCancion) { %>
-                                    <a href="<%= c.youtubeCancion %>" target="_blank" class="btn btn-sm btn-outline-danger rounded-pill">YouTube</a>
+                                    <a href="<%= c.youtubeCancion %>" target="_blank" class="btn btn-sm btn-outline-danger rounded-pill px-3">YouTube</a>
                                 <% } %>
                                 <% if (c.spotifyCancion) { %>
-                                    <a href="<%= c.spotifyCancion %>" target="_blank" class="btn btn-sm btn-outline-success rounded-pill">Spotify</a>
+                                    <a href="<%= c.spotifyCancion %>" target="_blank" class="btn btn-sm btn-outline-success rounded-pill px-3">Spotify</a>
                                 <% } %>
                             </div>
                         </td>
-                        <td class="text-end">
-                            <a href="/canciones/modificarCancion/<%= c.idCancion %>" class="btn btn-sm btn-warning rounded-pill px-3">Editar</a>
-                            <a href="/canciones/eliminarCancion/<%= c.idCancion %>" onclick="return confirm('¿Seguro que deseas eliminar esta cancion?');" class="btn btn-sm btn-danger rounded-pill px-3">Eliminar</a>
+                        <td class="text-end pe-4">
+                            <div class="d-flex justify-content-end gap-2">
+                                <a href="/canciones/modificarCancion/<%= c.idCancion %>" class="btn btn-sm btn-warning fw-semibold rounded-pill px-3">Editar</a>
+                                <a href="/canciones/eliminarCancion/<%= c.idCancion %>" onclick="return confirm('¿Seguro que deseas eliminar esta cancion?');" class="btn btn-sm btn-danger fw-semibold rounded-pill px-3">Eliminar</a>
+                            </div>
                         </td>
                     </tr>
                     <% }); %>
