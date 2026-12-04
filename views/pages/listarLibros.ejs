@@ -2,9 +2,13 @@
 <%- include('../secciones/menu') %>
 
 <div class="container my-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <!-- Encabezado y Contador -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
-            <h2 class="fw-bold text-white mb-0">Libros</h2>
+            <div class="d-flex align-items-center gap-2">
+                <h2 class="fw-bold text-white mb-0">Libros</h2>
+                <span class="badge rounded-pill text-bg-primary"><%= libros.length %> en catalogo</span>
+            </div>
             <small class="text-secondary">Catalogo editorial con portada</small>
         </div>
         <a href="/libros/insertarLibro" class="btn btn-info fw-semibold rounded-pill px-4">
@@ -12,9 +16,17 @@
         </a>
     </div>
 
+    <!-- Barra de Búsqueda Rápida -->
+    <div class="card bg-dark border-secondary rounded-4 shadow-sm mb-3">
+        <div class="card-body py-2 px-3">
+            <input type="text" id="buscadorLibros" class="form-control bg-dark text-white border-0 shadow-none" placeholder="Buscar por titulo, autor, editorial o anio...">
+        </div>
+    </div>
+
+    <!-- Tabla de Libros -->
     <div class="card bg-dark border-secondary rounded-4 shadow overflow-hidden">
         <div class="table-responsive">
-            <table class="table table-dark table-hover align-middle mb-0">
+            <table class="table table-dark table-hover align-middle mb-0" id="tablaLibros">
                 <thead class="table-active">
                     <tr>
                         <th>ID</th>
@@ -46,7 +58,7 @@
                                 <a href="<%= l.enlaceLibro %>" target="_blank" class="btn btn-sm btn-info fw-semibold rounded-pill px-3">Leer</a>
                             <% } %>
                             <a href="/libros/modificarLibro/<%= l.idLibro %>" class="btn btn-sm btn-warning rounded-pill px-3">Editar</a>
-                            <a href="/libros/eliminarLibro/<%= l.idLibro %>" class="btn btn-sm btn-danger rounded-pill px-3">Eliminar</a>
+                            <a href="/libros/eliminarLibro/<%= l.idLibro %>" onclick="return confirm('¿Seguro que deseas eliminar este libro?');" class="btn btn-sm btn-danger rounded-pill px-3">Eliminar</a>
                         </td>
                     </tr>
                     <% }); %>
@@ -55,5 +67,16 @@
         </div>
     </div>
 </div>
+
+<script>
+    document.getElementById('buscadorLibros').addEventListener('keyup', function() {
+        const filtro = this.value.toLowerCase();
+        const filas = document.querySelectorAll('#tablaLibros tbody tr');
+        filas.forEach(fila => {
+            const texto = fila.textContent.toLowerCase();
+            fila.style.display = texto.includes(filtro) ? '' : 'none';
+        });
+    });
+</script>
 
 <%- include('../secciones/footer') %>
